@@ -12,7 +12,6 @@ router.get('/', async (req, res) => {
     const result = await db.all('SELECT * FROM dreams ORDER BY created_at DESC');
     res.json(result);
   } catch (error) {
-    console.error('Error fetching dreams:', error);
     res.status(500).json({ error: 'Failed to fetch dreams' });
   }
 });
@@ -28,7 +27,6 @@ router.get('/:id', async (req, res) => {
     }
     res.json(result);
   } catch (error) {
-    console.error('Error fetching dream:', error);
     res.status(500).json({ error: 'Failed to fetch dream' });
   }
 });
@@ -49,7 +47,6 @@ router.post('/', async (req, res) => {
     try {
       interpretation = await getDreamInterpretation(validation.value);
     } catch (aiError) {
-      console.error('AI interpretation failed:', aiError);
       return res.status(503).json({ 
         error: 'AI service temporarily unavailable.',
         type: 'ai_error'
@@ -68,8 +65,6 @@ router.post('/', async (req, res) => {
     
     res.status(201).json(dream);
   } catch (error) {
-    console.error('Error creating dream:', error);
-    console.error('Error details:', error.message, error.stack);
     res.status(500).json({ error: 'Failed to save dream. Please try again.', type: 'database_error' });
   }
 });
@@ -86,7 +81,6 @@ router.delete('/:id', async (req, res) => {
     
     res.json({ message: 'Dream deleted successfully' });
   } catch (error) {
-    console.error('Error deleting dream:', error);
     res.status(500).json({ error: 'Failed to delete dream' });
   }
 });
