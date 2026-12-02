@@ -21,6 +21,25 @@ const PORT = process.env.PORT || 3001;
 app.use(express.json());
 app.use(express.static(join(__dirname, 'public')));
 
+app.get('/', async (req, res) => {
+  try {
+    await pool.query('SELECT 1'); // Test database connection
+
+    res.json({
+      stattus: 'ok',
+      db: 'connected',
+      uptime: process.uptime(),
+    })
+  } catch (error) {
+    res.status(503).json({
+      status: 'error',
+      db: 'disconnected',
+      message: error.message,
+      uptime: process.uptime(),
+    });
+  }
+});
+
 // API Routes
 app.use('/api/dreams', dreamsRouter);
 
