@@ -1,6 +1,7 @@
-FROM node:22-alpine
+FROM node:20
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
-COPY . .
-CMD ["node", "src/server.js"]
+RUN npm install
+COPY . . 
+EXPOSE 3001
+CMD ["npm", "start"]
